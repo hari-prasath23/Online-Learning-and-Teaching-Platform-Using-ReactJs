@@ -37,7 +37,7 @@ const useStyles = makeStyles((theme) => ({
   },
   avatar: {
     margin: theme.spacing(1),
-    backgroundColor: "#313330",
+    backgroundColor: theme.palette.secondary.main,
   },
   form: {
     width: "100%", // Fix IE 11 issue.
@@ -144,7 +144,7 @@ export default function SignIn() {
         )}
         <form className={classes.form} noValidate>
           <TextField
-            color="#313330"
+            color="primary"
             variant="outlined"
             margin="normal"
             required
@@ -174,25 +174,20 @@ export default function SignIn() {
             type="submit"
             fullWidth
             variant="contained"
+            color="primary"
             className={classes.submit}
             onClick={handleSubmit}
-            style={{ backgroundColor: "#313330", color: "white" }}
           >
             Sign In
           </Button>
           <Grid container>
             <Grid item xs>
-              <Link
-                onClick={handleforget}
-                style={{ color: "#313330" }}
-                href="#"
-                variant="body2"
-              >
+              <Link onClick={handleforget} href="#" variant="body2">
                 Forgot password?
               </Link>
             </Grid>
             <Grid item>
-              <Link style={{ color: "#313330" }} href="/signUp" variant="body2">
+              <Link href="/signUp" variant="body2">
                 {"Don't have an account? Sign Up"}
               </Link>
             </Grid>

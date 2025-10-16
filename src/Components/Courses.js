@@ -19,11 +19,25 @@ const useStyles = makeStyles((theme) => ({
   video: {
     marginRi: theme.spacing(0),
   },
+  box: {
+    margin: "auto",
+    width: "80%",
+  },
+  tab: {
+    textTransform: "none",
+  },
+  box2: {
+    alignItems: "center",
+    textAlign: "center",
+  },
+  grid: {
+    float: "left",
+  },
 }));
 function Courses(props) {
   const loc = useLocation();
   const [value, setValue] = React.useState("1");
-
+  const classes = useStyles();
   const handleChange = (event, newValue) => {
     setValue(newValue);
   };
@@ -53,10 +67,7 @@ function Courses(props) {
         </video>
       </Box>
 
-      <Box
-        style={{ margin: "auto", width: "80%" }}
-        sx={{ width: "100%", typography: "body1" }}
-      >
+      <Box className={classes.box} sx={{ width: "100%", typography: "body1" }}>
         <TabContext value={value}>
           <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
             <TabList
@@ -64,25 +75,13 @@ function Courses(props) {
               aria-label="lab API tabs example"
               centered
             >
-              <Tab
-                style={{ textTransform: "none" }}
-                label="Overview"
-                value="1"
-              />
-              <Tab
-                style={{ textTransform: "none" }}
-                label="Assessments"
-                value="2"
-              />
-              <Tab
-                style={{ textTransform: "none" }}
-                label="About author"
-                value="3"
-              />
+              <Tab className={classes.tab} label="Overview" value="1" />
+              <Tab className={classes.tab} label="Assessments" value="2" />
+              <Tab className={classes.tab} label="About author" value="3" />
             </TabList>
             <Divider />
           </Box>
-          <Box style={{ alignItems: "center", textAlign: "center" }}>
+          <Box className={classes.box2}>
             <TabPanel value="1">
               <Grid
                 container
@@ -91,7 +90,7 @@ function Courses(props) {
                 /* alignItems="center" */
                 /* justifyContent="center" */
               >
-                <Grid item style={{ float: "left" }}>
+                <Grid item className={classes.grid}>
                   Course Description:
                 </Grid>
                 <Grid item>{loc.state.description}</Grid>

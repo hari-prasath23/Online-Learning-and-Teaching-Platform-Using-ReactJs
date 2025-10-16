@@ -1,15 +1,27 @@
-import { Grid } from "@material-ui/core";
+import { Grid, makeStyles } from "@material-ui/core";
 import React, { useEffect, useState } from "react";
 import CourseCard from "./CourseCard";
 import { db } from "../fire";
 import { useLocation } from "react-router";
 import { useAuth } from "../AuthContext";
 import { Alert } from "@material-ui/lab";
+const useStyles = makeStyles((theme) => ({
+  div: {
+    marginTop: "75px",
+  },
+  div2: {
+    marginTop: "200px",
+  },
+  alert: {
+    width: "250px",
+    margin: "auto",
+  },
+}));
 function WishList(props) {
   const [courses, setCourses] = useState([]);
   const { logout, currentUser } = useAuth();
   const loc = useLocation();
-
+  const classes = useStyles();
   useEffect(() => {
     getCouses();
   }, []);
@@ -30,7 +42,7 @@ function WishList(props) {
   };
   if (courses.length > 0) {
     return (
-      <div style={{ marginTop: "75px" }}>
+      <div className={classes.div}>
         <Grid container spacing={2}>
           {courses.map((courses) => (
             <CourseCard
@@ -46,15 +58,8 @@ function WishList(props) {
     );
   } else {
     return (
-      <div style={{ marginTop: "200px" }}>
-        <Alert
-          style={{
-            width: "250px",
-
-            margin: "auto",
-          }}
-          severity="info"
-        >
+      <div className={classes.div2}>
+        <Alert className={classes.alert} severity="info">
           No course is wishlisted!
         </Alert>
       </div>

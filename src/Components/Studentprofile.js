@@ -1,12 +1,29 @@
-import { Box, Typography } from "@material-ui/core";
+import { Box, makeStyles, Typography } from "@material-ui/core";
 import React, { useEffect, useState } from "react";
 import { useAuth } from "../AuthContext";
 import { db } from "../fire";
 import MyLearning from "./MyLearning";
+const useStyles = makeStyles((theme) => ({
+  box1: {
+    marginTop: "60px",
+    height: "150px",
+    backgroundColor: "#3e4145",
+  },
+  h1: {
+    textAlign: "left",
+    color: "white",
+    paddingLeft: "50px",
+    paddingTop: "30px",
+  },
+  box2: {
+    marginTop: "50px",
+  },
+}));
 
 function Studentprofile(props) {
   const [name, setName] = useState();
   const { currentUser } = useAuth();
+  const classes = useStyles();
   const getName = () => {
     db.collection("users")
       .doc(currentUser.uid)
@@ -21,25 +38,10 @@ function Studentprofile(props) {
   console.log(name);
   return (
     <div>
-      <Box
-        style={{
-          marginTop: "60px",
-          height: "150px",
-          backgroundColor: "#3e4145",
-        }}
-      >
-        <h1
-          style={{
-            textAlign: "left",
-            color: "white",
-            paddingLeft: "50px",
-            paddingTop: "30px",
-          }}
-        >
-          Welcome {name}
-        </h1>
+      <Box className={classes.box1}>
+        <h1 className={classes.h1}>Welcome {name}</h1>
       </Box>
-      <Box style={{ marginTop: "50px" }}>
+      <Box className={classes.box2}>
         <Typography variant="h5"> Courses you have enrolled</Typography>
         <MyLearning />
       </Box>

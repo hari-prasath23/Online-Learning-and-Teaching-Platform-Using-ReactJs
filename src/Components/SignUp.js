@@ -28,7 +28,7 @@ const useStyles = makeStyles((theme) => ({
   },
   avatar: {
     margin: theme.spacing(1),
-    backgroundColor: "#313330",
+    backgroundColor: theme.palette.secondary.main,
   },
   form: {
     width: "100%", // Fix IE 11 issue.
@@ -145,13 +145,12 @@ export default function SignUp() {
             color="primary"
             className={classes.submit}
             disabled={loading}
-            style={{ backgroundColor: "#313330", color: "white" }}
           >
             Sign Up
           </Button>
           <Grid container justifyContent="flex-end">
             <Grid item>
-              <Link style={{ color: "#313330" }} href="/signIn" variant="body2">
+              <Link href="/signIn" variant="body2">
                 Already have an account? Sign in
               </Link>
             </Grid>
