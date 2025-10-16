@@ -24,6 +24,7 @@ import { Divider } from "@material-ui/core";
 import image2 from "./companies.jpg";
 import image3 from "./image4.jpg";
 import transform from "./transform.jpg";
+import Footer from "./Footer";
 const useStyles = makeStyles((theme) => ({
   picon: {
     marginRight: theme.spacing(0),
@@ -61,6 +62,62 @@ const useStyles = makeStyles((theme) => ({
   gets: {
     marginTop: theme.spacing(5),
   },
+  h: {
+    fontSize: "40px",
+    fontFamily: "Playfair Display",
+  },
+  p: {
+    fontSize: "20px",
+  },
+  h2: {
+    float: "left",
+    marginLeft: "10px",
+  },
+  divider: {
+    marginTop: "20px",
+  },
+  box1img: {
+    float: "left",
+    marginLeft: "100px",
+  },
+  box1div: {
+    textAlign: "left",
+    paddingLeft: "700px",
+  },
+  box1h1: {
+    paddingTop: "200px",
+  },
+  box2: {
+    marginTop: "170px",
+  },
+  box3img: {
+    float: "right",
+    marginRight: "100px",
+  },
+  box3div: {
+    textAlign: "left",
+    paddingLeft: "90px",
+    paddingTop: "100px",
+  },
+  box4: {
+    marginTop: "100px",
+  },
+  box4img: {
+    float: "left",
+    marginLeft: "100px",
+  },
+  box4div: {
+    textAlign: "left",
+    paddingLeft: "700px",
+  },
+  box4h1: {
+    paddingTop: "200px",
+  },
+  box5: {
+    marginTop: "70px",
+    backgroundColor: "black",
+    height: "200px",
+  },
 }));
 function HomeBody(props) {
   const classes = useStyles();
@@ -94,20 +151,15 @@ function HomeBody(props) {
           width="100%" /* height="350" */
         />
         <Box boxShadow={4} className={classes.textblock}>
-          <h1 style={{ fontSize: "40px", fontFamily: "Playfair Display" }}>
-            Experts within reach
-          </h1>
-          <p style={{ fontSize: "20px" }}>
+          <h1 className={classes.h}>Experts within reach</h1>
+          <p className={classes.p}>
             Learn from knowledgeable instructors around the world
           </p>
         </Box>
       </div>
       {/* <Button color="primary" style = {{backgroundColor:"#04d3b5"}} variant = "outlined"className = {classes.gets}style={{textTransform: 'none'}}> Get Started</Button>  */}
       <div>
-        <h2 style={{ float: "left", marginLeft: "10px" }}>
-          {" "}
-          What to Learn Next?
-        </h2>
+        <h2 className={classes.h2}> What to Learn Next?</h2>
         <Grid container spacing={2}>
           {courses.map((courses) => (
             <CourseCard
@@ -122,80 +174,58 @@ function HomeBody(props) {
           ))}
         </Grid>
       </div>
-      <Divider style={{ marginTop: "20px" }}></Divider>
+      <Divider className={classes.divider}></Divider>
       <Box>
         <img
           className={classes.img}
           src={image1}
-          style={{ float: "left", marginLeft: "100px" }}
+          className={classes.box1img}
           width="30%" /* height="350" */
         />
-        <div
-          style={{
-            textAlign: "left",
-            paddingLeft: "700px",
-          }}
-        >
-          <h1 style={{ paddingTop: "200px" }}>Become an instructor</h1>
-          <p style={{ fontSize: "20px" }}>
+        <div className={classes.box1div}>
+          <h1 className={classes.box1h1}>Become an instructor</h1>
+          <p className={classes.p}>
             Instructors from around the world teach
             <br /> millions of students on Udemy. We provide
             <br /> the tools and skills to teach what you love.
           </p>
         </div>
       </Box>
-      <Box style={{ marginTop: "170px" }}>
+      <Box className={classes.box2}>
         <h2>Trusted by companies of all sizes</h2>
         <img src={image2} width="35%" />
       </Box>
       <Box>
-        <img
-          src={image3}
-          style={{ float: "right", marginRight: "100px" }}
-          width="30%"
-        />
-        <div
-          style={{
-            textAlign: "left",
-            paddingLeft: "90px",
-            paddingTop: "100px",
-          }}
-        >
+        <img src={image3} className={classes.box3img} width="30%" />
+        <div className={classes.box3div}>
           <h1>Get Learny Bussiness</h1>
-          <p style={{ fontSize: "20px" }}>
+          <p className={classes.p}>
             Instructors from around the world teach
             <br /> millions of students on Udemy. We provide
             <br /> the tools and skills to teach what you love.
           </p>
         </div>
       </Box>
-      <Box style={{ marginTop: "100px" }}>
+      <Box className={classes.box4}>
         <img
           className={classes.img}
           src={transform}
-          style={{ float: "left", marginLeft: "100px" }}
+          className={classes.box4img}
           width="30%" /* height="350" */
         />
-        <div
-          style={{
-            textAlign: "left",
-            paddingLeft: "700px",
-          }}
-        >
-          <h1 style={{ paddingTop: "200px" }}>
+        <div className={classes.box4div}>
+          <h1 className={classes.box4h1}>
             Transform your life
             <br /> through education
           </h1>
-          <p style={{ fontSize: "20px" }}>
+          <p className={classes.p}>
             Learners around the world are launching new
             <br /> careers, advancing in their fields, and enriching <br />
             their lives.
           </p>
         </div>
       </Box>
-      <Box
-        style={{ marginTop: "70px", backgroundColor: "black", height: "200px" }}
-      ></Box>
+      <Footer />
     </div>
   );
 }

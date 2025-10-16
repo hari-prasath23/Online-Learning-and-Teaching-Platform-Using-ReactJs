@@ -213,14 +213,6 @@ function Topnav(props) {
           >
             Brain Teaser
           </Button>
-         {/*  <Button
-            component={Link}
-            to="/chat"
-            className={classes.wbutton}
-            style={{ textTransform: "none" }}
-          >
-            Chat
-          </Button> */}
 
           <IconButton onClick={handleClick} className={classes.picon}>
             {/* <AccountCircleIcon/> */}
